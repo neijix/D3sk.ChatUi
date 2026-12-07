@@ -11,6 +11,7 @@
   font: var(--font-body)/1.4 var(--font-family);
   color-scheme: dark;
 }
+.d3sk-chat[data-scheme="light"] { color-scheme: light; }
 .d3sk-chat *, .d3sk-chat *::before, .d3sk-chat *::after { box-sizing: border-box; }
 .d3sk-chat [hidden] { display: none !important; }
 .d3sk-chat button, .d3sk-chat textarea { font: inherit; color: inherit; }

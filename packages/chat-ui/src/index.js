@@ -4,7 +4,7 @@ export { mountChat, composerAgents } from "./chat.js";
 export { createSession } from "./session.js";
 export { eventToFrame } from "./events.js";
 export { parseSse, readSse } from "./sse.js";
-export { applyTheme, themeProperties, brandColor, PALETTES } from "./theme.js";
+export { applyTheme, themeProperties, brandColor, schemeOf, PALETTES } from "./theme.js";
 export { renderMarkdown, escapeHtml } from "./markdown.js";
 export { hideReplyTitle } from "./reply-title.js";
 export {

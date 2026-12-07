@@ -1,7 +1,7 @@
 // TypeScript declarations for @d3sk/chat-ui-web
 // Shared spec and host API with D3sk.ChatUi and D3sk.ChatUi.Avalonia.
 
-export type PaletteId = "teal" | "slate" | "midnight" | "ocean" | "forest" | "dusk" | (string & {});
+export type PaletteId = "teal" | "slate" | "midnight" | "ocean" | "forest" | "dusk" | "light" | (string & {});
 
 export type AgentBrand =
   | "claude"
@@ -370,7 +370,9 @@ export function readSse(
 export const PALETTES: readonly string[];
 export function themeProperties(paletteId?: PaletteId): Record<string, string>;
 export function applyTheme(element: HTMLElement, paletteId?: PaletteId): string;
-export function brandColor(brand?: string): string;
+export function brandColor(brand?: string, paletteId?: PaletteId): string;
+/** "light" or "dark" (the default) for a palette id. */
+export function schemeOf(paletteId?: PaletteId): "light" | "dark";
 
 export function renderMarkdown(source: string): string;
 export function escapeHtml(text: string): string;

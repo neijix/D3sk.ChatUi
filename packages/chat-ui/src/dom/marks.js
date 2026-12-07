@@ -16,7 +16,8 @@ function svgNode(doc, tag, attributes, children = []) {
 export function workingMark(doc, brand) {
   const holder = doc.createElement("span");
   holder.className = `working-glyph brand-${brand}`;
-  holder.style.setProperty("--brand-color", brandColor(brand));
+  // --brand-<id> is set on the chat root by applyTheme (the palette may recolour it).
+  holder.style.setProperty("--brand-color", `var(--brand-${brand}, ${brandColor(brand)})`);
   if (brand === "claude") return holder;
   const s = (attributes, children) => svgNode(doc, attributes[0], attributes[1], children);
   const stroke = { fill: "none", stroke: "currentColor", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" };

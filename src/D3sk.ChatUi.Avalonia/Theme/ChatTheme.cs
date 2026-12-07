@@ -27,11 +27,12 @@ public static class ChatTheme
     public static void Apply(IResourceDictionary resources, string? paletteId)
     {
         var palette = ChatPalettes.Get(paletteId);
+        ChatPalettes.Active = palette;
         foreach (var (key, pick) in Tokens)
         {
             resources[key] = new SolidColorBrush(pick(palette));
         }
-        foreach (var (key, color) in ChatTokens.Actions)
+        foreach (var (key, color) in ChatTokens.ActionsOf(palette))
         {
             resources[key] = new SolidColorBrush(color);
         }
@@ -39,5 +40,6 @@ public static class ChatTheme
         {
             resources[key] = size;
         }
+        resources["Chat.IsLight"] = palette.IsLight;
     }
 }

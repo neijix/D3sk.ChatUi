@@ -11,7 +11,7 @@ D3SKHAND's chat, identical in two front-ends, for any app that runs AI coding ag
 D3SKHAND's web chat is the reference. Both front-ends follow it, and they are kept identical by
 three shared things under [`spec/`](spec):
 
-- [`spec/chat-ui.json`](spec/chat-ui.json): the design tokens (six palettes, action and brand colours,
+- [`spec/chat-ui.json`](spec/chat-ui.json): the design tokens (seven palettes (six dark, one light), action and brand colours,
   type sizes, radii, spacing) and every label (working phrases, badges, dialog texts, notices).
   D3sk.ChatUi embeds it and the web package imports it. Change a colour or a sentence there, never in a
   front-end.

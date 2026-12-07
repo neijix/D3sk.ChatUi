@@ -11,8 +11,8 @@ public static class ChatFocus
     /// <summary>Ring thickness in pixels.</summary>
     public const double Thickness = 2;
 
-    /// <summary>The ring colour, the web desk's accent (<c>--accent</c>), readable on every palette.</summary>
-    public static Color Ring { get; } = ChatTokens.Action("accent");
+    /// <summary>The ring colour, the web desk's accent (<c>--accent</c>), readable on every palette (the applied palette's own).</summary>
+    public static Color Ring => ChatTokens.Action("accent");
 
     /// <summary>The <c>:focus-visible</c> styles for buttons, text boxes, tree and list items.</summary>
     public static Styles CreateStyles()

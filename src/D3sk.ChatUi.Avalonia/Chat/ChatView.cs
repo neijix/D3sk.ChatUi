@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using D3sk.ChatUi.Avalonia.Composer;
 using D3sk.ChatUi.Avalonia.QuickSettings;
@@ -33,6 +34,7 @@ public sealed class ChatView : UserControl
     private string? _agentChoice;
     private string _permission = ChatSpec.Label("permissions", "default");
     private string? _effort;
+    private readonly ThemeVariantScope _variant = new();
 
     /// <summary>Creates the chat for <paramref name="host"/>.</summary>
     public ChatView(IChatHost host, IReadOnlyList<ChatAgent>? agents = null, string? projectRoot = null, string? palette = null, Func<double>? clock = null)
@@ -45,7 +47,7 @@ public sealed class ChatView : UserControl
         Composer = new ComposerBox(new ComposerState());
         QuickSettings = new QuickSettingsBar();
         Approvals = new ApprovalPanel { Margin = new Thickness(16, 0) };
-        ChatTheme.Apply(Resources, palette);
+        SetPalette(palette);
         Bind(BackgroundProperty, this.GetResourceObservable("Chat.Bg"));
 
         var jump = new Button
@@ -65,7 +67,8 @@ public sealed class ChatView : UserControl
         Grid.SetRow(foot, 1);
         grid.Children.Add(transcript);
         grid.Children.Add(foot);
-        Content = grid;
+        _variant.Child = grid;
+        Content = _variant;
 
         Composer.SendRequested += async (_, _) => await SendAsync();
         Composer.StopRequested += async (_, _) => await Controller.StopAsync();
@@ -159,8 +162,12 @@ public sealed class ChatView : UserControl
         Transcript.JumpToBottom();
     }
 
-    /// <summary>Switches the palette (teal, slate, midnight, ocean, forest, dusk).</summary>
-    public void SetPalette(string? id) => ChatTheme.Apply(Resources, id);
+    /// <summary>Switches the palette (teal, slate, midnight, ocean, forest, dusk, light); the light one also sets the light theme variant.</summary>
+    public void SetPalette(string? id)
+    {
+        ChatTheme.Apply(Resources, id);
+        _variant.RequestedThemeVariant = ChatPalettes.Active.IsLight ? ThemeVariant.Light : ThemeVariant.Dark;
+    }
 
     /// <summary>Draws the session now (at <paramref name="at"/>, by default the clock's now).</summary>
     public ChatViewState Render(double? at = null)

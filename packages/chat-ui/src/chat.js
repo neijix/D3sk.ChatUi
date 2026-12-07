@@ -41,7 +41,7 @@ function sessionAgents(agents) {
  * options:
  *  - agents: [{ id, name, models: [{ id, name }] }]
  *  - projectRoot: tool paths under it are shown relative to it
- *  - palette: teal | slate | midnight | ocean | forest | dusk
+ *  - palette: teal | slate | midnight | ocean | forest | dusk | light
  *  - onSend(message): message = { text, files, command, model, permission, effort, … } from the
  *    box; return a promise, reject to give the words back. While a turn runs it is live input.
  *  - onStop(): Stop was pressed.

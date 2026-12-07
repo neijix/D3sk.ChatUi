@@ -158,6 +158,11 @@ public sealed class ChatViewHostTests
         var (view, _, window) = Show();
         view.SetPalette("dusk");
         Assert.Equal("#ff1c1614", ((global::Avalonia.Media.SolidColorBrush)view.Resources["Chat.Bg"]!).Color.ToString());
+        Assert.Equal(global::Avalonia.Styling.ThemeVariant.Dark, ((global::Avalonia.Controls.ThemeVariantScope)view.Content!).RequestedThemeVariant);
+        view.SetPalette("light");
+        Assert.Equal(global::Avalonia.Media.Colors.White, ((global::Avalonia.Media.SolidColorBrush)view.Resources["Chat.Bg"]!).Color);
+        Assert.Equal(global::Avalonia.Styling.ThemeVariant.Light, ((global::Avalonia.Controls.ThemeVariantScope)view.Content!).RequestedThemeVariant);
+        view.SetPalette("teal");
         window.Close();
     }
 }

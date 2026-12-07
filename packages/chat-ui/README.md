@@ -18,7 +18,7 @@ import "@d3sk/chat-ui-web/chat.css"; // or <link rel="stylesheet" href=".../chat
 
 const chat = mountChat(document.querySelector("#chat"), {
   agents: [{ id: "claude", name: "Claude Code", models: [{ id: "claude-opus-4-7", name: "Opus 4.7" }] }],
-  palette: "teal",                                   // teal, slate, midnight, ocean, forest, dusk
+  palette: "teal",                                   // teal, slate, midnight, ocean, forest, dusk, light
   projectRoot: "/work/app",                          // tool paths under it are shown relative
   onSend: async (message) => { /* { text, files, command, model, permission, effort, … }; reject to give the words back */ },
   onStop: () => { /* stop the running turn */ },
